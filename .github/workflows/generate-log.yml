@@ -1,0 +1,19 @@
+name: Generate Log File
+
+on: [push]
+
+jobs:
+  create-log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Generate log file
+        run: echo "Automation executed successfully at $(date)" > automation_log.txt
+
+      - name: Upload log artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: automation-log
+          path: automation_log.txt
